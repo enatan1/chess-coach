@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Your Chess Coach — Italian Game &amp; Caro-Kann</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-mark">♞</div>
+    <div>
+      <h1>Opening Coach</h1>
+      <div class="sub">Italian Game (White) · Caro-Kann Defense (Black)</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <p>Learn the theory move by move, drill it until it's automatic, and — optionally — review your recent Chess.com games to see where things actually went wrong.</p>
+  </div>
+
+  <div class="tabbar">
+    <button class="tabbtn active" data-tab="learn">Learn</button>
+    <button class="tabbtn" data-tab="drill">Drill</button>
+    <button class="tabbtn" data-tab="review">Game Review</button>
+  </div>
+
+  <div id="selectorBlock">
+    <div class="selector-row" id="openingSelector"></div>
+    <div class="variation-row" id="variationSelector"></div>
+  </div>
+
+  <!-- LEARN TAB -->
+  <div id="tab-learn" class="panel">
+    <div class="study-grid">
+      <div class="board-wrap">
+        <div class="board" id="learnBoard"></div>
+        <div class="board-controls">
+          <button class="btn" id="learnStart">⏮ Start</button>
+          <button class="btn" id="learnPrev">◀ Prev</button>
+          <button class="btn primary" id="learnNext">Next ▶</button>
+        </div>
+      </div>
+      <div>
+        <div class="ledger-title">This line</div>
+        <div class="ledger" id="learnLedger"></div>
+        <div class="note-card" id="learnNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRILL TAB -->
+  <div id="tab-drill" class="panel hidden">
+    <div class="study-grid">
+      <div class="board-wrap">
+        <div class="board" id="drillBoard"></div>
+        <div class="board-controls">
+          <button class="btn" id="drillRestart">↺ Restart line</button>
+          <button class="btn" id="drillRandom">🎲 Random variation</button>
+          <button class="btn ghost" id="drillReveal">Show correct move</button>
+        </div>
+      </div>
+      <div>
+        <div class="ledger-title">Progress</div>
+        <div class="ledger" id="drillLedger"></div>
+        <div id="drillFeedback"></div>
+        <div class="stat-row">
+          <div><b id="statCorrect">0</b>correct first try</div>
+          <div><b id="statMiss">0</b>corrected</div>
+          <div><b id="statTurn">—</b>to move</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW TAB -->
+  <div id="tab-review" class="panel hidden">
+    <div class="ledger-title">Connect Chess.com (optional)</div>
+    <div class="review-input">
+      <input type="text" id="reviewUsername" placeholder="Your Chess.com username">
+      <button class="btn primary" id="reviewLoad">Load last 3 games</button>
+    </div>
+    <div class="review-status" id="reviewStatus">Enter your username to pull your most recent games and see exactly where the engine thinks you went wrong — no scores, just centipawn-loss on your own moves.</div>
+    <div id="reviewResults"></div>
+  </div>
+
+  <div class="foot-note">Progress and analysis are kept in memory only — nothing is saved once you close or refresh this page.</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.13.4/chess.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
